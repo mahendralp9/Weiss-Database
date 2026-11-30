@@ -173,7 +173,7 @@ const formatEff=s=>{
 };
 const F={fav:false,stock:false,cols:new Set(),lvs:new Set(),cx:false};let scanSet=null;
 const tog=(s,v)=>s.has(v)?s.delete(v):s.add(v);
-const defs=[['Favorite',()=>F.fav=!F.fav,()=>F.fav],['Collection',()=>F.stock=!F.stock,()=>F.stock],...['Blue','Green','Red'].map(x=>[x,()=>tog(F.cols,x),()=>F.cols.has(x)]),...[0,1,2,3].map(x=>['Lv '+x,()=>tog(F.lvs,x),()=>F.lvs.has(x)]),['Climax',()=>F.cx=!F.cx,()=>F.cx],['Reset',()=>{F.fav=F.stock=F.cx=false;F.cols.clear();F.lvs.clear();$('ser').value='';$('set').value='';updSets();$('q').value='';scanSet=null},()=>false]];
+const defs=[['Favorite',()=>F.fav=!F.fav,()=>F.fav],['Collection',()=>F.stock=!F.stock,()=>F.stock],...['Blue','Green','Red','Yellow'].map(x=>[x,()=>tog(F.cols,x),()=>F.cols.has(x)]),...[0,1,2,3].map(x=>['Lv '+x,()=>tog(F.lvs,x),()=>F.lvs.has(x)]),['Climax',()=>F.cx=!F.cx,()=>F.cx],['Reset',()=>{F.fav=F.stock=F.cx=false;F.cols.clear();F.lvs.clear();$('ser').value='';$('set').value='';updSets();$('q').value='';scanSet=null},()=>false]];
 function chips(){const cb=$('chips');cb.innerHTML='';defs.forEach(([t,f,on])=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',on());b.onclick=()=>{f();chips();render()};cb.appendChild(b)})}
 function updSets(){}
 function combo(id,opts,after){const inp=$(id),dd=document.createElement('div');dd.className='dd';dd.hidden=true;inp.parentNode.appendChild(dd);
