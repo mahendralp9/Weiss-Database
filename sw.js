@@ -9,6 +9,7 @@ const CORE=[
  './icon-192.png',
  './icon-512.png'
 ];
+const CDN_ORIGIN='https://cdn.jsdelivr.net';
 
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
@@ -21,14 +22,17 @@ self.addEventListener('activate',event=>{
 
 self.addEventListener('fetch',event=>{
  if(event.request.method!=='GET')return;
- if(new URL(event.request.url).origin!==self.location.origin)return;
+ const requestURL=new URL(event.request.url);
+ const sheetRequest=requestURL.pathname.includes('/sheets/');
+ const cdnSheet=requestURL.origin===CDN_ORIGIN&&sheetRequest;
+ if(requestURL.origin!==self.location.origin&&!cdnSheet)return;
  event.respondWith((async()=>{
   try{
    const response=await fetch(event.request);
-   if(response.ok){
+   if(response.ok||response.type==='opaque'){
     const cache=await caches.open(CACHE);
     await cache.put(event.request,response.clone());
-    if(new URL(event.request.url).pathname.includes('/sheets/')){
+    if(sheetRequest){
      const sheets=(await cache.keys()).filter(request=>new URL(request.url).pathname.includes('/sheets/'));
      await Promise.all(sheets.slice(0,Math.max(0,sheets.length-24)).map(request=>cache.delete(request)));
     }
