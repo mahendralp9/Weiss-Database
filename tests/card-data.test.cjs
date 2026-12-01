@@ -47,6 +47,10 @@ test('preserves optional damage-cancellation text from translated effects',()=>{
  assert.match(formatEff(effect),/deal one damage to your opponent\. \(This damage may be canceled\)/i);
 });
 
+test('fits remote deck-cover images inside the home-screen thumbnail',()=>{
+ assert.match(html, /\.home-deck-cover img\{[^}]*width:100%;[^}]*height:100%;[^}]*object-fit:cover/);
+});
+
 test('imports missing Summer Pockets TV Animation effects',()=>{
  const codes=['SMP/W137-005','SMP/W137-007','SMP/W137-013','SMP/W137-014','SMP/W137-034','SMP/W137-035','SMP/W137-071','SMP/W137-072','SMP/W137-073','SMP/W137-098','SMP/W137-100'];
  for(const code of codes) assert.ok(byCode.get(code)?.eff,`${code} should have effect text`);
