@@ -41,6 +41,12 @@ test('imports other simulator text styles and renders their symbols readably',()
  assert.doesNotMatch(['AGS/W108-027','STS/W140-063','AW/S18-E052','AGS/W108-015'].map(code=>byCode.get(code).eff).join('\n'),/<sprite\b/i);
 });
 
+test('preserves optional damage-cancellation text from translated effects',()=>{
+ const effect=byCode.get('AW/S18-E057').eff;
+ assert.match(effect,/deal one damage to your opponent\. \(This damage may be canceled\)/i);
+ assert.match(formatEff(effect),/deal one damage to your opponent\. \(This damage may be canceled\)/i);
+});
+
 test('imports missing Summer Pockets TV Animation effects',()=>{
  const codes=['SMP/W137-005','SMP/W137-007','SMP/W137-013','SMP/W137-014','SMP/W137-034','SMP/W137-035','SMP/W137-071','SMP/W137-072','SMP/W137-073','SMP/W137-098','SMP/W137-100'];
  for(const code of codes) assert.ok(byCode.get(code)?.eff,`${code} should have effect text`);

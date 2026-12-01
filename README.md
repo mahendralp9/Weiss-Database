@@ -33,6 +33,7 @@ After that it opens full screen from its own icon. Once you have opened it, the 
 
 - Favorites, collection counts, decks and recently viewed cards are saved **on your device** (in the browser), so each device keeps its own.
 - Card images come from official card images where available, and bundled card-image sheets are used as a fallback.
+- Bundled card-image sheets are delivered through jsDelivr's free CDN with an immutable commit URL; update `SHEET_CDN` in `index.html` when replacing or adding sheets.
 - The database follows the Japanese release. Licensed Western titles (Marvel, Disney family, Pixar, Star Wars), English-only titles (RWBY, Adventure Time, Avatar: The Last Airbender) and the discontinued WS Blau line are not included.
 - Card scanning needs an internet connection the first time it is used, to load its text-recognition library.
 
