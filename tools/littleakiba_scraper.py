@@ -366,6 +366,18 @@ class Fetcher:
         raise RuntimeError(f"failed to fetch {url}: {last_error}") from last_error
 
 
+def deduplicate_cards(cards: list[dict[str, object]]) -> tuple[list[dict[str, object]], int]:
+    unique: dict[tuple[str, str], dict[str, object]] = {}
+    duplicates = 0
+    for card in cards:
+        identity = (str(card["code"]), str(card["set"]))
+        if identity in unique:
+            duplicates += 1
+            continue
+        unique[identity] = card
+    return list(unique.values()), duplicates
+
+
 def scrape(fetcher: Fetcher, workers: int) -> list[dict[str, object]]:
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -385,7 +397,7 @@ def scrape(fetcher: Fetcher, workers: int) -> list[dict[str, object]]:
             card_series.setdefault(card_id, series or title)
         print(f"  {title}: {len(ids)} cards")
 
-    cards: list[dict[str, object]] = []
+    cards_by_id: dict[str, dict[str, object]] = {}
     errors: list[str] = []
 
     def read_card(card_id: str) -> dict[str, object]:
@@ -398,7 +410,7 @@ def scrape(fetcher: Fetcher, workers: int) -> list[dict[str, object]]:
         for completed, future in enumerate(as_completed(futures), start=1):
             card_id = futures[future]
             try:
-                cards.append(future.result())
+                cards_by_id[card_id] = future.result()
             except Exception as error:
                 errors.append(f"{card_id}: {error}")
             if completed % 100 == 0 or completed == len(futures):
@@ -409,12 +421,12 @@ def scrape(fetcher: Fetcher, workers: int) -> list[dict[str, object]]:
         more = f"\n  ... and {len(errors) - 20} more" if len(errors) > 20 else ""
         raise RuntimeError(f"{len(errors)} card pages failed; no catalog changes applied:\n{preview}{more}")
 
-    seen: set[tuple[str, str]] = set()
-    for card in cards:
-        identity = (str(card["code"]), str(card["set"]))
-        if identity in seen:
-            raise RuntimeError(f"duplicate card identity in selected releases: {identity[0]} ({identity[1]})")
-        seen.add(identity)
+    cards = []
+    for card_id in sorted(cards_by_id, key=int):
+        cards.append(cards_by_id[card_id])
+    cards, duplicate_count = deduplicate_cards(cards)
+    if duplicate_count:
+        print(f"Skipped {duplicate_count} duplicate code/set card pages.")
     cards.sort(key=lambda card: (str(card["series"]), str(card["code"])))
     return cards
 

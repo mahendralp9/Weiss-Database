@@ -105,6 +105,16 @@ class CardPageTests(unittest.TestCase):
 
 
 class CatalogMergeTests(unittest.TestCase):
+    def test_deduplicates_by_code_and_set(self):
+        cards = [
+            {"code": "IMS/SE55-02", "set": "Million Live! (SE55)", "name": "First"},
+            {"code": "IMS/SE55-02", "set": "Million Live! (SE55)", "name": "Duplicate"},
+            {"code": "IMS/SE55-03", "set": "Million Live! (SE55)", "name": "Different card"},
+        ]
+        unique, duplicate_count = scraper.deduplicate_cards(cards)
+        self.assertEqual(duplicate_count, 1)
+        self.assertEqual([card["name"] for card in unique], ["First", "Different card"])
+
     def test_merges_new_cards_without_losing_existing_collection_fields(self):
         existing = [
             {
