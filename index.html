@@ -189,7 +189,7 @@ combo('set',()=>{const s=$('ser').value.trim().toLowerCase();return [...new Set(
 const meta=c=>c.type==='Climax'?'Climax'+(c.trig.length?' · '+c.trig.join(', '):''):'Lv '+c.lv+' · '+c.col+' · Cost '+c.cost+' · Power '+c.pw+(c.soul?' · Soul '+c.soul:'');
 const cardImageURL=c=>{
  if(/^https:\/\/en\.ws-tcg\.com\//i.test(c.img||''))return c.img;
- if(/^https:\/\/images\.littleakiba\.com\/tcg\/card\d+-large\.jpg$/i.test(c.laImg||''))return c.laImg;
+ if(/^https:\/\/images\.littleakiba\.com\/tcg\/card\d+-large\.(?:jpg|webp)$/i.test(c.laImg||''))return c.laImg;
  const jp=c.jpImg||(/^https:\/\/ws-tcg\.com\//i.test(c.img||'')?c.img:'');
  return /^https:\/\/ws-tcg\.com\//i.test(jp)?jp:'';
 };

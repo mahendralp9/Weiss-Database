@@ -39,4 +39,4 @@ After that it opens full screen from its own icon. Once you have opened it, the 
 
 ## For developers
 
-The app is a single static page (`index.html`) with the card data embedded, plus card-image sheets in `sheets/`. It is served with GitHub Pages straight from the `main` branch. Run `go run ./tools/catalogcheck` to verify the embedded catalog and its bundled image-sheet references. The scan matching has tests in `tests/`.
+The app is a single static page (`index.html`) with the card data embedded, plus card-image sheets in `sheets/`. It is served with GitHub Pages straight from the `main` branch. Run `go run ./tools/catalogcheck` to verify the embedded catalog and its bundled image-sheet references. Run `python3 tools/littleakiba_scraper.py --apply` to refresh cards from the inclusive Make Heroine ga Oosuguru! through Azur Lane Vol.3 range; the scraper uses a local HTML cache and refuses to update the catalog if any card page fails. The scan matching has tests in `tests/`.
