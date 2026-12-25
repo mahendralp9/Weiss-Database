@@ -207,6 +207,8 @@ def labeled_values(details: Element) -> dict[str, tuple[str, Element]]:
 
 
 def numeric_field(values: dict[str, tuple[str, Element]], name: str, code: str) -> int:
+    if name.casefold() not in values:
+        return 0
     value = values.get(name.casefold(), ("", None))[0]
     match = re.search(r"-?\d+", value)
     if match is None:
@@ -277,7 +279,7 @@ def parse_card_page(source: str, series: str) -> dict[str, object]:
             name = english_names[-1]
 
     values = labeled_values(details)
-    required = ("type", "color", "level", "cost", "trigger", "power", "soul")
+    required = ("type", "color")
     missing = [field for field in required if field not in values]
     if missing:
         raise ValueError(f"{code}: card page is missing fields: {', '.join(missing)}")
@@ -302,7 +304,7 @@ def parse_card_page(source: str, series: str) -> dict[str, object]:
         "pw": numeric_field(values, "power", code),
         "soul": numeric_field(values, "soul", code),
         "traits": traits,
-        "trig": parse_triggers(values["trigger"][0]),
+        "trig": parse_triggers(values.get("trigger", ("", None))[0]),
         "eff": english_card_effect(details),
         "sh": 0,
         "pos": 0,

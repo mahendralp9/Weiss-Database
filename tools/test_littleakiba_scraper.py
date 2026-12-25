@@ -81,6 +81,28 @@ class CardPageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing its card_details"):
             scraper.parse_card_page("<html><body></body></html>", "Series")
 
+    def test_defaults_missing_numeric_stats_and_trigger_fields(self):
+        source = """
+        <div class="card_details">
+          <div class="image"><a class="fullview" href="https://images.littleakiba.com/tcg/card100001-large.webp"></a></div>
+          <div class="details">
+            <h4>Test Character</h4>
+            <small>AZL/S139-001 RR</small>
+            <ul>
+              <li><label>Type</label>Character</li>
+              <li><label>Color</label>Red</li>
+            </ul>
+            <p><label>Card Text/Abilities:</label></p>
+          </div>
+        </div>
+        """
+        card = scraper.parse_card_page(source, "Azur Lane Vol.3")
+        self.assertEqual(card["lv"], 0)
+        self.assertEqual(card["cost"], 0)
+        self.assertEqual(card["pw"], 0)
+        self.assertEqual(card["soul"], 0)
+        self.assertEqual(card["trig"], [])
+
 
 class CatalogMergeTests(unittest.TestCase):
     def test_merges_new_cards_without_losing_existing_collection_fields(self):
