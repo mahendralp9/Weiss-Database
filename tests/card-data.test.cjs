@@ -63,6 +63,7 @@ test('uses validated LittleAKIBA images when no English image is available',()=>
  const card=byCode.get('SMP/W137-001');
  assert.match(card.laImg,/^https:\/\/images\.littleakiba\.com\/tcg\/card\d+-large\.jpg$/);
  assert.equal(cardImageURL(card),card.laImg);
+ assert.equal(cardImageURL({laImg:'https://images.littleakiba.com/tcg/card100693-large.webp'}),'https://images.littleakiba.com/tcg/card100693-large.webp');
  assert.match(cardImageURL({laImg:'https://untrusted.example/card.jpg',jpImg:'https://ws-tcg.com/card.png'}),/^https:\/\/ws-tcg\.com\//);
  assert.equal(cardImageURL({laImg:'https://images.littleakiba.com/tcg/card1-large.jpg',img:'https://en.ws-tcg.com/card.png'}),'https://en.ws-tcg.com/card.png');
 });
