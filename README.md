@@ -39,4 +39,4 @@ After that it opens full screen from its own icon. Once you have opened it, the 
 
 ## For developers
 
-The app is a single static page (`index.html`) with the card data embedded, plus card-image sheets in `sheets/`. It is served with GitHub Pages straight from the `main` branch. Helper scripts used to rebuild the image sheets are in `tools/`, and the scan matching has tests in `tests/`.
+The app is a single static page (`index.html`) with the card data embedded, plus card-image sheets in `sheets/`. It is served with GitHub Pages straight from the `main` branch. Run `go run ./tools/catalogcheck` to verify the embedded catalog and its bundled image-sheet references. The scan matching has tests in `tests/`.
