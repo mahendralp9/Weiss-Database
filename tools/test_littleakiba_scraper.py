@@ -33,6 +33,13 @@ class ReleaseRangeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected exactly one release"):
             scraper.releases_in_range([("Azur Lane Vol.3", "/browse/723")])
 
+    def test_accepts_site_spelling_of_make_heroine_title(self):
+        releases = [
+            ("Azur Lane Vol.3", "/browse/723"),
+            ("Make Heroine ga Oosugiru!", "/browse/667"),
+        ]
+        self.assertEqual(scraper.releases_in_range(releases), releases)
+
 
 class CardPageTests(unittest.TestCase):
     def test_extracts_card_fields_and_translated_effect(self):

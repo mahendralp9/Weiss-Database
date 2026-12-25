@@ -158,7 +158,10 @@ def releases_in_range(
     releases: list[tuple[str, str]], start_title: str = START_RELEASE, end_title: str = END_RELEASE
 ) -> list[tuple[str, str]]:
     titles = [title.casefold() for title, _ in releases]
-    start = [i for i, title in enumerate(titles) if title == start_title.casefold()]
+    start_aliases = {start_title.casefold()}
+    if start_title.casefold() == "make heroine ga oosuguru!":
+        start_aliases.add("make heroine ga oosugiru!")
+    start = [i for i, title in enumerate(titles) if title in start_aliases]
     end = [i for i, title in enumerate(titles) if title == end_title.casefold()]
     if len(start) != 1:
         raise ValueError(f"expected exactly one release named {start_title!r}; found {len(start)}")
